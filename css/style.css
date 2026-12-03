@@ -1,0 +1,257 @@
+
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Website Body */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f8f4;
+    color: #26352b;
+    line-height: 1.6;
+}
+
+/* Header */
+.header {
+    background-color: #176b45;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    font-size: 16px;
+    color: #e1f3e8;
+}
+
+/* Main Container */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+/* Introduction */
+.intro {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.intro h2 {
+    font-size: 28px;
+    color: #176b45;
+    margin-bottom: 10px;
+}
+
+/* Catalogue Grid */
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* Individual Cards */
+.item-card {
+    background-color: white;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e1eae2;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.item-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+}
+
+.item-card h3 {
+    color: #176b45;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.item-card p {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.category {
+    display: inline-block;
+    background-color: #e4f4e9;
+    color: #176b45;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+/* Footer */
+footer {
+    background-color: #176b45;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .items-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .items-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .intro h2 {
+        font-size: 23px;
+    }
+}
+
+/* Filter Section */
+.filter-section {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.filter-section h3 {
+    color: #176b45;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filter-btn {
+    background-color: white;
+    color: #176b45;
+    border: 1px solid #176b45;
+    padding: 9px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: #176b45;
+    color: white;
+}
+
+.filter-btn:focus-visible {
+    outline: 3px solid #f0b429;
+    outline-offset: 3px;
+}
+
+/* View Details Button */
+.details-btn {
+    background-color: #176b45;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.details-btn:hover {
+    background-color: #105235;
+}
+
+/* Wishlist Section */
+.wishlist-section {
+    margin-bottom: 40px;
+}
+
+.wishlist-section h3 {
+    color: #176b45;
+    font-size: 22px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#wishlist-container p {
+    color: #68756b;
+    text-align: center;
+}
+/* Wishlist Button */
+.wishlist-btn {
+    background-color: #fff0f2;
+    color: #c03955;
+    border: 1px solid #e8a0ad;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 12px;
+    margin-left: 8px;
+    font-size: 14px;
+}
+
+.wishlist-btn:hover {
+    background-color: #fce0e5;
+}
+
+/* Remove Wishlist Button */
+.remove-btn {
+    background-color: #ffe5e5;
+    color: #c0392b;
+    border: 1px solid #e6aaaa;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.remove-btn:hover {
+    background-color: #f8cccc;
+}
+
+/* Keyboard Accessibility */
+button:focus-visible {
+    outline: 3px solid #f0b429;
+    outline-offset: 3px;
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+/* Performance and Layout Improvements */
+.items-grid {
+    align-items: stretch;
+}
+
+.item-card {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+button {
+    font-family: inherit;
+}
