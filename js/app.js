@@ -2,6 +2,20 @@
 const itemsContainer = document.getElementById("items-container");
 const filterButtons = document.getElementById("filter-buttons");
 const wishlistContainer = document.getElementById("wishlist-container");
+const searchInput = document.getElementById("search-input");
+
+const detailView = document.getElementById("detail-view");
+const backButton = document.getElementById("back-button");
+const detailName = document.getElementById("detail-name");
+const detailCategory = document.getElementById("detail-category");
+const detailPreparation = document.getElementById("detail-preparation");
+const detailDay = document.getElementById("detail-day");
+
+const emptyMessage = document.getElementById("empty-message");
+const notFoundMessage = document.getElementById("not-found-message");
+
+const filterSection = filterButtons.closest("section");
+const wishlistSection = wishlistContainer.closest("section");
 
 let wishlistItems = JSON.parse(localStorage.getItem("wishlistItems")) || [];
 let allWasteItems = [];
@@ -19,11 +33,11 @@ async function loadWasteItems() {
         allWasteItems = await response.json();
 
         createFilterButtons();
-        displayWasteItems(allWasteItems);
+        displayWishlist();
+        handleRoute();
 
     } catch (error) {
         console.error("Error:", error);
-
         itemsContainer.textContent =
             "Sorry! Waste items could not be loaded.";
     }
@@ -31,7 +45,6 @@ async function loadWasteItems() {
 
 // Create category filter buttons
 function createFilterButtons() {
-
     const categories = [
         "All",
         ...new Set(allWasteItems.map(item => item.category))
@@ -40,12 +53,10 @@ function createFilterButtons() {
     filterButtons.innerHTML = "";
 
     categories.forEach(category => {
-
         const button = document.createElement("button");
 
         button.textContent = category;
         button.className = "filter-btn";
-
         button.setAttribute(
             "aria-pressed",
             category === selectedCategory ? "true" : "false"
@@ -56,36 +67,41 @@ function createFilterButtons() {
         }
 
         button.addEventListener("click", () => {
-
             selectedCategory = category;
-
             createFilterButtons();
-
-            const filteredItems = category === "All"
-                ? allWasteItems
-                : allWasteItems.filter(
-                    item => item.category === category
-                );
-
-            displayWasteItems(filteredItems);
+            renderCatalogue();
         });
 
         filterButtons.appendChild(button);
     });
 }
 
+// Search and category filtering
+function renderCatalogue() {
+    const searchText = searchInput.value.trim().toLowerCase();
+
+    const filteredItems = allWasteItems.filter(item => {
+        const matchesCategory =
+            selectedCategory === "All" ||
+            item.category === selectedCategory;
+
+        const matchesSearch =
+            item.name.toLowerCase().includes(searchText) ||
+            item.category.toLowerCase().includes(searchText);
+
+        return matchesCategory && matchesSearch;
+    });
+
+    displayWasteItems(filteredItems);
+}
+
 // Display waste item cards
 function displayWasteItems(items) {
-
     itemsContainer.innerHTML = "";
 
-    if (items.length === 0) {
-        itemsContainer.textContent = "No items found.";
-        return;
-    }
+    emptyMessage.hidden = items.length !== 0;
 
     items.forEach(item => {
-
         const card = document.createElement("article");
         card.className = "item-card";
 
@@ -97,41 +113,28 @@ function displayWasteItems(items) {
         heading.textContent = item.name;
 
         const preparation = document.createElement("p");
-        preparation.innerHTML = "<strong>Preparation:</strong> ";
-        preparation.append(
-            document.createTextNode(item.preparationNote)
-        );
+        preparation.textContent =
+            "Preparation: " + item.preparationNote;
 
         const collection = document.createElement("p");
-        collection.innerHTML = "<strong>Collection Day:</strong> ";
-        collection.append(
-            document.createTextNode(item.collectionDay)
-        );
+        collection.textContent =
+            "Collection Day: " + item.collectionDay;
 
         // View Details Button
         const detailsButton = document.createElement("button");
-
         detailsButton.textContent = "View Details";
         detailsButton.className = "details-btn";
 
         detailsButton.addEventListener("click", () => {
-            alert(
-                "Waste Item Details\n\n" +
-                "Name: " + item.name + "\n" +
-                "Category: " + item.category + "\n" +
-                "Preparation: " + item.preparationNote + "\n" +
-                "Collection Day: " + item.collectionDay
-            );
+            location.hash = "#/item/" + encodeURIComponent(item.id);
         });
 
         // Wishlist Button
         const wishlistButton = document.createElement("button");
-
         wishlistButton.textContent = "❤️ Add to Wishlist";
         wishlistButton.className = "wishlist-btn";
 
         wishlistButton.addEventListener("click", () => {
-
             const alreadyAdded = wishlistItems.some(
                 savedItem => savedItem.id === item.id
             );
@@ -142,17 +145,16 @@ function displayWasteItems(items) {
             }
 
             wishlistItems.push(item);
+
             localStorage.setItem(
                 "wishlistItems",
                 JSON.stringify(wishlistItems)
             );
 
-            renderWishlist();
-
+            displayWishlist();
             alert(item.name + " added to your wishlist! ❤️");
         });
 
-        // Add all elements to card
         card.append(
             category,
             heading,
@@ -167,8 +169,7 @@ function displayWasteItems(items) {
 }
 
 // Display Wishlist Items
-function renderWishlist() {
-
+function displayWishlist() {
     wishlistContainer.innerHTML = "";
 
     if (wishlistItems.length === 0) {
@@ -177,7 +178,6 @@ function renderWishlist() {
     }
 
     wishlistItems.forEach(item => {
-
         const card = document.createElement("article");
         card.className = "item-card";
 
@@ -186,14 +186,12 @@ function renderWishlist() {
 
         const category = document.createElement("p");
         category.textContent = "Category: " + item.category;
-        // Create Remove Button
-        const removeButton = document.createElement("button");
 
+        const removeButton = document.createElement("button");
         removeButton.textContent = "Remove";
         removeButton.className = "remove-btn";
 
         removeButton.addEventListener("click", () => {
-
             wishlistItems = wishlistItems.filter(
                 savedItem => savedItem.id !== item.id
             );
@@ -203,15 +201,106 @@ function renderWishlist() {
                 JSON.stringify(wishlistItems)
             );
 
-            renderWishlist();
+            displayWishlist();
         });
 
         card.append(heading, category, removeButton);
-
         wishlistContainer.appendChild(card);
     });
 }
-// Display saved wishlist when page loads
-renderWishlist();
-// Start catalogue
+
+// Open item detail view
+function showItemDetails(item) {
+    detailName.textContent = item.name;
+    detailCategory.textContent = item.category;
+    detailPreparation.textContent = item.preparationNote;
+    detailDay.textContent = item.collectionDay;
+
+    filterSection.hidden = true;
+    itemsContainer.hidden = true;
+    emptyMessage.hidden = true;
+    wishlistSection.hidden = true;
+
+    detailView.hidden = false;
+    notFoundMessage.hidden = true;
+}
+
+// Show catalogue view
+function showCatalogue() {
+    detailView.hidden = true;
+    notFoundMessage.hidden = true;
+
+    filterSection.hidden = false;
+    itemsContainer.hidden = false;
+    wishlistSection.hidden = false;
+
+    createFilterButtons();
+    renderCatalogue();
+}
+
+// Handle URL routes
+function handleRoute() {
+    if (allWasteItems.length === 0) return;
+
+    const hash = location.hash;
+
+    if (hash.startsWith("#/item/")) {
+        const itemId = hash.substring("#/item/".length);
+
+        let decodedId;
+
+        try {
+            decodedId = decodeURIComponent(itemId);
+        } catch {
+            showNotFound();
+            return;
+        }
+
+        const item = allWasteItems.find(
+            item => String(item.id) === decodedId
+        );
+
+        if (item) {
+            showItemDetails(item);
+        } else {
+            showNotFound();
+        }
+
+    } else if (hash === "" || hash === "#" || hash === "#/") {
+        showCatalogue();
+
+    } else {
+        showNotFound();
+    }
+}
+
+// Unknown item message
+function showNotFound() {
+    detailView.hidden = true;
+    filterSection.hidden = true;
+    itemsContainer.hidden = true;
+    wishlistSection.hidden = true;
+    emptyMessage.hidden = true;
+
+    notFoundMessage.hidden = false;
+}
+
+// Search input event
+searchInput.addEventListener("input", () => {
+    renderCatalogue();
+});
+
+// Browser back and forward navigation
+window.addEventListener("hashchange", handleRoute);
+
+// Back to catalogue button
+backButton.addEventListener("click", () => {
+    if (history.length > 1) {
+        history.back();
+    } else {
+        location.hash = "#/";
+    }
+});
+
+// Display saved wishlist and start catalogue
 loadWasteItems();

@@ -20,6 +20,11 @@ A responsive waste collection catalogue that helps users explore waste items, vi
 - Add and remove wishlist items.
 - Wishlist data saved using localStorage.
 - Responsive design for desktop and mobile.
+- Search waste items by name or category.
+- Filter items by waste category.
+- View item details using hash-based client-side routing.
+- Browser back and forward navigation support.
+- Friendly messages for empty search results and unknown item URLs.
 
 ## Sample Data
 

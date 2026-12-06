@@ -35,11 +35,44 @@
 
         <section class="filter-section">
             <h3>Filter by Category</h3>
-
+            <input type="search" id="search-input" placeholder="Search waste items..." aria-label="Search waste items">
             <div id="filter-buttons" class="filter-buttons">
                 <!-- Filter buttons will be added using JavaScript -->
             </div>
         </section>
+
+        <section id="detail-view" hidden>
+            <button id="back-button" type="button">
+                ← Back to Catalogue
+            </button>
+
+            <div class="detail-card">
+                <h2 id="detail-name"></h2>
+
+                <p>
+                    <strong>Category:</strong>
+                    <span id="detail-category"></span>
+                </p>
+
+                <p>
+                    <strong>Preparation Note:</strong>
+                    <span id="detail-preparation"></span>
+                </p>
+
+                <p>
+                    <strong>Collection Day:</strong>
+                    <span id="detail-day"></span>
+                </p>
+            </div>
+        </section>
+
+        <p id="empty-message" hidden>
+            No waste items found. Try another search or category.
+        </p>
+
+        <p id="not-found-message" hidden>
+            Sorry, this waste item could not be found.
+        </p>
 
         <section class="catalogue">
             <div id="items-container" class="items-grid">
