@@ -122,3 +122,5 @@ cleancity-services-catalogue/
 - Git and GitHub
 - GitHub Pages
 - Chrome Lighthouse
+ 
+ 
