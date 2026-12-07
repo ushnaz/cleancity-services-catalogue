@@ -16,8 +16,23 @@ const notFoundMessage = document.getElementById("not-found-message");
 
 const filterSection = filterButtons.closest("section");
 const wishlistSection = wishlistContainer.closest("section");
+const detailWishlistButton = document.getElementById("detail-wishlist-btn");
 
-let wishlistItems = JSON.parse(localStorage.getItem("wishlistItems")) || [];
+function loadWishlist() {
+    try {
+        const savedItems = JSON.parse(
+            localStorage.getItem("wishlistItems")
+        );
+
+        return Array.isArray(savedItems) ? savedItems : [];
+
+    } catch (error) {
+        console.error("Could not load wishlist:", error);
+        return [];
+    }
+}
+
+let wishlistItems = loadWishlist();
 let allWasteItems = [];
 let selectedCategory = "All";
 
@@ -56,6 +71,7 @@ function createFilterButtons() {
         const button = document.createElement("button");
 
         button.textContent = category;
+        button.type = "button";
         button.className = "filter-btn";
         button.setAttribute(
             "aria-pressed",
@@ -215,7 +231,34 @@ function showItemDetails(item) {
     detailCategory.textContent = item.category;
     detailPreparation.textContent = item.preparationNote;
     detailDay.textContent = item.collectionDay;
+    detailWishlistButton.textContent = wishlistItems.some(
+        savedItem => savedItem.id === item.id
+    )
+        ? "❤️ Saved to Wishlist"
+        : "❤️ Add to Wishlist";
 
+    detailWishlistButton.onclick = () => {
+        const alreadyAdded = wishlistItems.some(
+            savedItem => savedItem.id === item.id
+        );
+
+        if (alreadyAdded) {
+            alert("This item is already in your wishlist!");
+            return;
+        }
+
+        wishlistItems.push(item);
+
+        localStorage.setItem(
+            "wishlistItems",
+            JSON.stringify(wishlistItems)
+        );
+
+        displayWishlist();
+        detailWishlistButton.textContent = "❤️ Saved to Wishlist";
+
+        alert(item.name + " added to your wishlist!");
+    };
     filterSection.hidden = true;
     itemsContainer.hidden = true;
     emptyMessage.hidden = true;
